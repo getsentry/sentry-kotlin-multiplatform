@@ -37,8 +37,8 @@ object Config {
         val sentryAndroid = "io.sentry:sentry-android:$sentryJavaVersion"
         val sentryJava = "io.sentry:sentry:$sentryJavaVersion"
 
-        val sentryCocoaVersion = "9.35.0"
-        val sentryCocoaSha256 = "a59b69fcdbe19a30f376d83b1f3a387d05d5b9ee6064d7f62d48b4a6320c6625"
+        val sentryCocoaVersion = "9.37.0"
+        val sentryCocoaSha256 = "40097bd9529d42ac221e4a4de08b183cda39580d09744036ea66787f7edeba37"
         val sentryCocoa = "Sentry"
 
         object Samples {
