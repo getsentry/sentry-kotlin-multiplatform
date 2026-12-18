@@ -77,6 +77,19 @@ class JvmSentryMetricsTest {
     }
 
     @Test
+    fun `beforeSend skips null attributes without dropping the metric`() {
+        val native = nativeMetric()
+        native.setAttribute("missing", null)
+        native.setAttribute("screen", SentryLogEventAttributeValue(SentryAttributeType.STRING, "home"))
+        val options = jvmOptions { it }
+
+        assertSame(native, options.metrics.beforeSend?.execute(native, Hint()))
+        val attributes = assertNotNull(native.attributes)
+        assertFalse(attributes.containsKey("missing"))
+        assertEquals("home", attributes["screen"]?.value)
+    }
+
+    @Test
     fun `beforeSend drops metrics when it returns null or an invalid value`() {
         val dropAll = jvmOptions { null }
         val makeNegative = jvmOptions { metric -> metric.apply { value = -1.0 } }

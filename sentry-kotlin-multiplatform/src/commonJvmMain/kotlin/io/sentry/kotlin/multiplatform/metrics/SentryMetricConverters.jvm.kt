@@ -53,7 +53,7 @@ internal fun SentryMetricsEvent.updateFrom(kmpMetric: SentryMetric) {
     value = kmpMetric.value
     unit = kmpMetric.unit
     attributes =
-        attributes.orEmpty().filterValues { !it.isScalar }.toMutableMap().apply {
+        attributes.orEmpty().filterValues { it != null && !it.isScalar }.toMutableMap().apply {
             kmpMetric.attributes.forEach { (key, value) -> put(key, value.toJvmAttributeValue()) }
         }
 }

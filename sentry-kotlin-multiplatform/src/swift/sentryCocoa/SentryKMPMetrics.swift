@@ -6,15 +6,15 @@ import Sentry
 @objcMembers public final class SentryKMPMetrics: NSObject {
     public static func count(_ name: String, value: UInt64, attributes: [String: SentryAttribute]) {
         guard let value = UInt(exactly: value) else { return }
-        SentrySDK.metrics.count(key: name, value: value, attributes: metricAttributes(attributes))
+        SentrySDK.metrics.count(name, value: value, options: metricOptions(attributes))
     }
 
     public static func gauge(_ name: String, value: Double, unit: String?, attributes: [String: SentryAttribute]) {
-        SentrySDK.metrics.gauge(key: name, value: value, unit: unit.flatMap(SentryUnit.init(rawValue:)), attributes: metricAttributes(attributes))
+        SentrySDK.metrics.gauge(name, value: value, options: metricOptions(attributes, unit: unit))
     }
 
     public static func distribution(_ name: String, value: Double, unit: String?, attributes: [String: SentryAttribute]) {
-        SentrySDK.metrics.distribution(key: name, value: value, unit: unit.flatMap(SentryUnit.init(rawValue:)), attributes: metricAttributes(attributes))
+        SentrySDK.metrics.distribution(name, value: value, options: metricOptions(attributes, unit: unit))
     }
 
     public static func setBeforeSend(_ options: Options, beforeSend: @escaping (SentryKMPMetric) -> SentryKMPMetric?) {
@@ -23,8 +23,8 @@ import Sentry
         }
     }
 
-    private static func metricAttributes(_ attributes: [String: SentryAttribute]) -> [String: any SentryAttributeValue] {
-        attributes.compactMapValues { attribute in
+    private static func metricOptions(_ attributes: [String: SentryAttribute], unit: String? = nil) -> SentryMetricOptions {
+        let values: [String: any SentryAttributeValue] = attributes.compactMapValues { attribute in
             switch attribute.type {
             case "string": return attribute.value as? String
             case "boolean": return (attribute.value as? NSNumber)?.boolValue
@@ -33,6 +33,7 @@ import Sentry
             default: return nil
             }
         }
+        return SentryMetricOptions(unit: unit.flatMap(SentryUnit.init(rawValue:)), attributes: values)
     }
 }
 

@@ -10,6 +10,7 @@ on:
       - 'settings.gradle.kts'
       - 'Makefile'
       - 'scripts/build-apple.sh'
+      - 'scripts/build-apple-metrics-bridge.sh'
       - 'sentry-kotlin-multiplatform/**'
       - 'sentry-samples/**'
       - 'buildSrc/src/**'
