@@ -48,7 +48,7 @@ internal fun Throwable.getFilteredStackTraceAddresses(
         ).dropCommonAddresses(commonAddresses)
 
 /**
- * Returns a list containing all addresses expect for the first addresses
+ * Returns a list containing all addresses except for the first addresses
  * matching the constructor call of the [qualifiedClassName].
  * If [keepLast] is `true` the last constructor call won't be dropped.
  */
@@ -73,7 +73,7 @@ internal fun List<Long>.dropInitAddresses(
 }
 
 /**
- * Returns a list containing all addresses expect for the last addresses that match with the [commonAddresses].
+ * Returns a list containing all addresses except for the last addresses that match with the [commonAddresses].
  */
 internal fun List<Long>.dropCommonAddresses(commonAddresses: List<Long>): List<Long> {
     var i = commonAddresses.size
