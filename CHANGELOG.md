@@ -420,7 +420,7 @@ Potentially breaking: this release bumps the used Kotlin version to `2.1.21`.
 
 ### Fixes
 
-- [Gradle Plugin]: Architecture folder name missmatch when using SPM and framework path searching ([#320](https://github.com/getsentry/sentry-kotlin-multiplatform/pull/320))
+- [Gradle Plugin]: Architecture folder name mismatch when using SPM and framework path searching ([#320](https://github.com/getsentry/sentry-kotlin-multiplatform/pull/320))
 - [Gradle Plugin]: Check exit value when executing `xcodebuild` command ([#326](https://github.com/getsentry/sentry-kotlin-multiplatform/pull/326))
 
 ### Dependencies

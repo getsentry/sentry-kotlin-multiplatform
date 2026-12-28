@@ -19,7 +19,7 @@ public data class SentryReplayOptions(
      */
     public var onErrorSampleRate: Double? = null,
     /**
-     * Makss all text content. Draws a rectangle of text bounds with text color on top.
+     * Masks all text content. Draws a rectangle of text bounds with text color on top.
      *
      * The default is true.
      */

@@ -13,7 +13,7 @@ public typealias ScopeCallback = (Scope) -> Unit
 public typealias OptionsConfiguration = (SentryOptions) -> Unit
 public typealias PlatformOptionsConfiguration = (SentryPlatformOptions) -> Unit
 
-/** The context used for Android initiaclization. */
+/** The context used for Android initialization. */
 @Deprecated("No longer necessary to initialize Sentry on Android.")
 public expect abstract class Context
 

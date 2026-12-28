@@ -124,7 +124,7 @@ class CocoaFrameworkLinkerTest {
         val sut = fixture.getSut()
         sut.configure(appleTargets)
 
-        // both dynamic and static frameworks can be used for linkin in test executables
+        // both dynamic and static frameworks can be used for linking in test executables
         appleTargets.forEach { target ->
             val binary = target.binaries.find { it is TestExecutable }!!
             assertTrue(binary.linkerOpts.size == 3)

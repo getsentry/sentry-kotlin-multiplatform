@@ -35,7 +35,7 @@ README_FILE="README.md"
 EXISTING_ENTRY=$(grep "| $NEW_VERSION" $README_FILE 2>/dev/null | grep "$COCOA_VERSION" 2>/dev/null || true)
 
 if [ -n "$EXISTING_ENTRY" ]; then
-    echo "Found same KMP and Cocoaversion in the compatibility table. Skipping addition to avoid duplicate."
+    echo "Found same KMP and Cocoa version in the compatibility table. Skipping addition to avoid duplicate."
     exit 0
 fi
 
