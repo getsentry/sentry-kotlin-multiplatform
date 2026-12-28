@@ -18,7 +18,7 @@ let package = Package(
   dependencies: [
     .package(
       url: "https://github.com/getsentry/sentry-cocoa.git",
-      exact: "9.37.1"
+      exact: "9.38.0"
     )
   ],
   targets: [
